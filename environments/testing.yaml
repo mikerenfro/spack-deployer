@@ -1,0 +1,57 @@
+# This is a Spack Environment file.
+#
+# It describes a set of packages to be installed, along with
+# configuration settings.
+spack:
+  # add package specs to the `specs` list
+  specs:
+  - group: compiler
+    specs:
+    - gcc@15 +nvptx ^cuda@13.2
+    override:
+      concretizer:
+        unify: true
+      packages:
+        c:
+          prefer:
+          - gcc@11
+        cxx:
+          prefer:
+          - gcc@11
+        fortran:
+          prefer:
+          - gcc@11
+
+  - group: compiler-adjacent
+    needs: [compiler]
+    specs:
+    - binutils
+    - diffutils
+    - gawk
+    - gmake
+    - gmp+cxx
+    - libtool
+    - mpc
+    - mpfr
+    - nvptx-tools
+    - perl
+    - texinfo
+    - zlib-ng
+    - zstd
+
+  - group: core-packages
+    needs: [compiler, compiler-adjacent]
+    specs:
+    - boost@1.62 +atomic         +chrono       +container+context+        +conversion+coroutine+date_time+exception+fiber+filesystem+graph+graph_parallel+icu+iostreams     +locale+log+math+mpi+multithreaded                        +pic+program_options+random+regex+serialization+shared+signals         +singlethreaded           +taggedlayout+test+thread+timer+type_erasure    +wave cxxstd=14 ^openmpi@5 +atomics+cuda+fortran~internal-hwloc~internal-libevent~internal-pmix~rocm+rsh+vt+wrapper-rpath cuda_arch:=80 fabrics:=ucx schedulers:=slurm ^cuda@13.2
+    - boost@1.72 +atomic         +chrono       +container+context+contract+conversion          +date_time+exception+fiber+filesystem+graph+graph_parallel+icu+iostreams     +locale+log+math+mpi+multithreaded                        +pic+program_options+random+regex+serialization+shared                 +singlethreaded+stacktrace+taggedlayout+test+thread+timer+type_erasure    +wave cxxstd=17 ^openmpi@5 +atomics+cuda+fortran~internal-hwloc~internal-libevent~internal-pmix~rocm+rsh+vt+wrapper-rpath cuda_arch:=80 fabrics:=ucx schedulers:=slurm ^cuda@13.2
+    - boost@1.78 +atomic         +chrono       +container+context+contract+conversion          +date_time+exception+fiber+filesystem+graph+graph_parallel+icu+iostreams+json+locale+log+math+mpi+multithreaded      +nowide           +pic+program_options+random+regex+serialization+shared                 +singlethreaded+stacktrace+taggedlayout+test+thread+timer+type_erasure    +wave cxxstd=20 ^openmpi@5 +atomics+cuda+fortran~internal-hwloc~internal-libevent~internal-pmix~rocm+rsh+vt+wrapper-rpath cuda_arch:=80 fabrics:=ucx schedulers:=slurm ^cuda@13.2
+    - boost@1.90 +atomic+charconv+chrono+cobalt+container+context+contract+conversion          +date_time+exception+fiber+filesystem+graph+graph_parallel+icu+iostreams+json+locale+log+math+mpi+multithreaded+mqtt5+nowide+openmethod+pic+program_options+random+regex+serialization+shared        +signals2+singlethreaded+stacktrace+taggedlayout+test+thread+timer+type_erasure+url+wave cxxstd=26 ^openmpi@5 +atomics+cuda+fortran~internal-hwloc~internal-libevent~internal-pmix~rocm+rsh+vt+wrapper-rpath cuda_arch:=80 fabrics:=ucx schedulers:=slurm ^cuda@13.2
+    - cuda@13.2
+    - openmpi +atomics+cuda+fortran~internal-hwloc~internal-libevent~internal-pmix~rocm+rsh+vt+wrapper-rpath fabrics=ucx schedulers=slurm ^cuda@13.2 %%gcc@15
+
+  - group: apps
+    needs: [compiler, compiler-adjacent, core-packages]
+    specs:
+    - cowsay
+
+  view: false

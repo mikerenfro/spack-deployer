@@ -5,6 +5,26 @@ packages:
   all:
     target: [x86_64_v3]
     variants: +cuda cuda_arch=__CUDA_ARCH__
+    providers:
+      awk: [gawk]
+      blas: [openblas]
+      fftw-api: [fftw]
+      flame: [libflame]
+      java: [openjdk]
+      jpeg: [libjpeg-turbo]
+      lapack: [openblas]
+      mpi: [openmpi]
+      scalapack: [netlib-scalapack]
+      zlib: [zlib-ng]
+  c:
+    prefer:
+    - gcc@15+nvptx
+  cxx:
+    prefer:
+    - gcc@15+nvptx
+  fortran:
+    prefer:
+    - gcc@15+nvptx
   slurm:
     externals:
     - spec: slurm@__SLURM_VERSION_UPSTREAM__

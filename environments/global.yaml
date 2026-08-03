@@ -36,20 +36,20 @@ spack:
           prefer:
           - gcc@13+nvptx
     specs:
-    - binutils
-    - boost +atomic+chrono+date_time+exception+filesystem+graph+icu+iostreams+locale+log+math+mpi+program_options+random+regex+serialization~signals2+system+test+thread+timer+wave cxxstd=11
-    - boost +atomic+chrono+date_time+exception+filesystem+graph+icu+iostreams+locale+log+math+mpi+program_options+random+regex+serialization~signals2+system+test+thread+timer+wave cxxstd=17
+    - boost +atomic+chrono+container+date_time+exception+filesystem+graph+icu+iostreams+locale+log+math+mpi+program_options+python+random+regex+serialization~signals2+system+test+thread+timer+wave cxxstd=11 %%gcc@13
+    - boost +atomic+chrono+container+date_time+exception+filesystem+graph+icu+iostreams+locale+log+math+mpi+program_options+python+random+regex+serialization~signals2+system+test+thread+timer+wave cxxstd=17 %%gcc@13
     - cuda@12.9
     - cudnn
-    - curl +libidn2
-    - gmake
-    - hdf5 +cxx+fortran+hl cxxstd=11
-    - hdf5 +cxx+fortran+hl cxxstd=17
-    - openmpi fabrics=ucx schedulers=slurm
-    - texlive
+    - curl +libidn2 %%gcc@13
+    - gmake %%gcc@13
+    - hdf5 +cxx+fortran+hl cxxstd=11 %%gcc@13
+    - hdf5 +cxx+fortran+hl cxxstd=17 %%gcc@13
+    - openmpi fabrics=ucx schedulers=slurm %%gcc@13
+    - python@3.11 %%gcc@13
+    - texlive %%gcc@13
 
   - group: apps
-    needs: [core-dependencies]
+    needs: [compiler, core-dependencies]
     override:
       concretizer:
         unify: when_possible
