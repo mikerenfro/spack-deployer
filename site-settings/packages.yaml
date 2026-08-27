@@ -18,13 +18,13 @@ packages:
       zlib: [zlib-ng]
   c:
     prefer:
-    - gcc@15+nvptx
+    - gcc@__GCC_VERSION__+nvptx
   cxx:
     prefer:
-    - gcc@15+nvptx
+    - gcc@__GCC_VERSION__+nvptx
   fortran:
     prefer:
-    - gcc@15+nvptx
+    - gcc@__GCC_VERSION__+nvptx
   slurm:
     externals:
     - spec: slurm@__SLURM_VERSION_UPSTREAM__

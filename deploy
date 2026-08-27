@@ -1,8 +1,9 @@
 #!/bin/bash
 
-SPACK_VERSION=v1.2.1
-GCC_VERSION=13
+SPACK_VERSION=v1.2.2
+GCC_VERSION=15
 CUDA_ARCH=80
+SPACK_MODE=0755
 
 # Should be little reason to mess with anything below here
 
@@ -20,16 +21,16 @@ else
 fi
 
 SPACK_HOME=$(realpath ${SPACK_VERSION})
-if [ ! -e ${SPACK_HOME} ]; then
-    echo "### ${SPACK_HOME} did not exist, making directory and extracting ${SPACK_TARBALL} into it"
-    mkdir -p ${SPACK_HOME}
-    tar --strip-components=1 -C ${SPACK_HOME} -xf spack-1.2.1.tar.gz
-elif [ -f ${SPACK_HOME}/share/spack/setup-env.sh ]; then
-    echo "### ${SPACK_HOME} does not appear to be a Spack directory, bailing out"
+if [ -f ${SPACK_HOME}/share/spack/setup-env.sh ]; then
+    echo "### ${SPACK_HOME} appears to be an existing Spack directory, bailing out"
     exit 1
-else
+elif [ -e ${SPACK_HOME} -a ! -d ${SPACK_HOME} ]; then
     echo "### ${SPACK_HOME} exists, but was not a directory, bailing out"
     exit 1
+elif [ ! -d ${SPACK_HOME} ]; then
+    echo "### ${SPACK_HOME} did not exist, making directory and extracting tarball into it"
+    install -d ${SPACK_HOME} -m ${SPACK_MODE}
+    tar --strip-components=1 -C ${SPACK_HOME} -xf ${SPACK_TARBALL}
 fi
 
 echo "### Updating site settings"
@@ -48,7 +49,7 @@ for y in *.yaml; do
             s/__PMIX_VERSION_UPSTREAM__/${PMIX_VERSION_UPSTREAM}/g;
             s/__SLURM_VERSION_UPSTREAM__/${SLURM_VERSION_UPSTREAM}/g;
             " \
-            ${DEST} 
+            ${DEST}
     fi
 done
 cd ..
