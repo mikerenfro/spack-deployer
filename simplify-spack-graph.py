@@ -37,6 +37,7 @@ def get_glibc_hash(l_list):
     Find the glibc hash so we can remove all nodes/edges referencing it
     """
     glibc_pattern = r'"(\w*)" \[label="glibc@.*'
+    hash = None # if we graph only with "run" edge types, we never see glibc
     for l in l_list:
         m = re.search(glibc_pattern, l)
         if m:
@@ -79,7 +80,7 @@ def remove_unneeded_nodes(l_list, cw_hash, gl_hash, gr_hashes):
     updated_lines2 = []
     for l in l_list:
         hash_absent = True
-        if (gl_hash not in l) and (str(cw_hash) not in l):
+        if (str(gl_hash) not in l) and (str(cw_hash) not in l):
             for hash in gr_hashes:
                 if hash in l:
                     hash_absent = False
